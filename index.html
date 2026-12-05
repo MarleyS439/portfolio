@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marley Santos</title>
+<meta name="description" content="Marley Santos: Computer Science student, Systems Development technician and data engineering intern. Engineering projects in data, back-end and systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sério, técnico, pessoal: um engenheiro mostrando a bancada, sem pose de startup
+   IDEA   uma prancha de engenharia impressa em chapa grafite: diagramas, carimbo técnico, índice de peças
+   PICTURE pilha explodida das camadas de um sistema (hardware, SO, infraestrutura, dados, aplicação) em chapas metálicas; a camada escolhida sobe e o painel mostra o que sei nela
+   COLOUR carvão #090A0B, grafite #17191C, cinza industrial #35393E, metálico #9DA3AA, branco suave #E7E8E5, cobre #C28A59 só no pacote e em marcas de destaque
+   TYPE   Archivo 800/900 para títulos e texto, JetBrains Mono para metadados, caminhos e tecnologias
+   LAYOUT nome atravessando o topo, abaixo o diagrama largo com a placa de status ao lado; no celular: nome, diagrama vertical, placa */
+:root{--ease:cubic-bezier(.22,.8,.24,1);--fast:.22s;--slow:.6s;color-scheme:dark;--bg:#090A0B;--plate:#17191C;--rule:#35393E;--metal:#9DA3AA;--ink:#E7E8E5;--cu:#C28A59;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--rule)}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:0}
+.dim{color:var(--metal)}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:clamp(22px,2.2vw,28px)}
+p{margin:0 0 1em;max-width:66ch}
+:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
+/* navegação */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(10px) saturate(1.1);border-bottom:1px solid transparent;transition:background var(--slow) var(--ease),border-color var(--slow) var(--ease),box-shadow var(--slow) var(--ease)}
+.nav.scrolled{background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom-color:var(--rule);box-shadow:0 10px 30px -18px #000}
+.nav .wrap{display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px);min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid var(--rule);transition:border-color var(--fast) var(--ease)}
+.brand:hover img{border-color:var(--metal)}
+.brand .who{display:flex;flex-direction:column;line-height:1.2}
+.brand .who b{font-weight:700;font-size:15px;letter-spacing:-.01em}
+.brand .who span{font-family:var(--mono);font-size:13px;color:var(--metal)}
+.links{display:flex;align-items:center;gap:2px;margin-left:auto}
+.menu{display:none;margin-left:auto;align-items:center;justify-content:center;width:44px;height:44px;background:transparent;border:1px solid var(--rule);color:var(--ink);cursor:pointer;transition:border-color var(--fast) var(--ease)}
+.menu:hover{border-color:var(--metal)}
+.menu i{position:relative;display:block;width:18px;height:1.5px;background:currentColor;transition:background var(--fast) var(--ease)}
+.menu i::before,.menu i::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:currentColor;transition:transform var(--fast) var(--ease)}
+.menu i::before{transform:translateY(-6px)}
+.menu i::after{transform:translateY(6px)}
+.nav.open .menu i{background:transparent}
+.nav.open .menu i::before{transform:rotate(45deg)}
+.nav.open .menu i::after{transform:rotate(-45deg)}
+.links a{position:relative;font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--metal);padding:12px 12px;white-space:nowrap;flex:none;transition:color var(--fast) var(--ease)}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:1px;background:var(--cu);transform:scaleX(0);transform-origin:left;transition:transform var(--fast) var(--ease)}
+.links a:hover{color:var(--ink)}
+.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+.links a.on{color:var(--ink)}
+.links a.cta{margin-left:10px;border:1px solid var(--rule);padding:10px 16px;color:var(--ink);transition:border-color var(--fast) var(--ease),background var(--fast) var(--ease)}
+.links a.cta::after{display:none}
+.links a.cta:hover{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+/* hero */
+.hero{border-top:0;padding-top:clamp(36px,5vw,72px)}
+.name{font-size:clamp(56px,10vw,150px);font-weight:900;letter-spacing:-.045em;line-height:.88;margin:0 0 .18em}
+.name span{display:block;color:var(--metal)}
+.top{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(20px,3.6vw,56px);align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.photo{margin:0;width:clamp(104px,17vw,236px)}
+.photo .frame{position:relative;padding:6px;border:1px solid var(--rule);background:var(--plate)}
+.photo .frame::before,.photo .frame::after{content:"";position:absolute;width:12px;height:12px;border-color:var(--cu);border-style:solid}
+.photo .frame::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.photo .frame::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.photo figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.top .name{margin:0}
+.lede{display:grid;gap:16px;padding-bottom:.6em}
+.role{font-size:clamp(28px,3vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0;max-width:16ch}
+.stance{color:var(--metal);margin:0}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg);transition:transform var(--fast) var(--ease),background var(--fast) var(--ease),color var(--fast) var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{border-color:var(--metal)}
+.btn .arrow{font-family:var(--mono);transition:transform var(--fast) var(--ease)}
+.btn:hover .arrow{transform:translateX(3px)}
+.rig{display:grid;border:1px solid var(--rule);background:var(--plate)}
+.fig{position:relative;min-height:270px;border-right:1px solid var(--rule);background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+.fig::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 30%,var(--plate) 92%);pointer-events:none}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.figcap{position:absolute;left:14px;bottom:10px;z-index:2}
+.rig{grid-template-columns:minmax(0,1fr) 360px}
+.fig{min-height:420px}
+.slab{transition:transform .45s var(--ease)}
+.pl .top{fill:#24272b;transition:fill var(--fast) var(--ease)}
+.pl .lf{fill:#1a1c1f}
+.pl .rt{fill:#121416}
+.pl .edge{fill:none;stroke:#35393E;transition:stroke var(--fast) var(--ease)}
+.pl .glint{stroke:#9DA3AA;stroke-opacity:.5}
+.pl .lbl{font:500 14px var(--mono);fill:#9DA3AA;transition:fill var(--fast) var(--ease)}
+.pl .num{font:13px var(--mono);fill:#5E6369}
+.pl .lead{stroke:#35393E;stroke-dasharray:2 4}
+.pl.on .slab{transform:translateY(-12px)}
+.pl.on .top{fill:#30343a}
+.pl.on .edge{stroke:#C28A59}
+.pl.on .lbl{fill:#E7E8E5}
+.pl.on .num{fill:#C28A59}
+.pl.on .lead{stroke:#C28A59}
+.insp{padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.insp .open{font-family:var(--mono);font-size:13px}
+.led{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cu);margin-right:8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--cu) 25%,transparent)}
+.insp .layer{border-top:1px solid var(--rule);padding-top:16px;display:flex;flex-direction:column;gap:10px;min-height:236px}
+.insp .lnum{font-family:var(--mono);font-size:13px;color:var(--cu)}
+.insp h2{font-size:28px;line-height:1.05}
+.insp .ldesc{margin:0;color:var(--metal);font-size:15px;line-height:1.5}
+.insp .chips{margin-top:2px}
+.insp .where{font-family:var(--mono);font-size:13px;color:var(--metal);margin:auto 0 0}
+.steps{display:flex;gap:6px}
+.steps button{flex:1;min-height:44px;font:500 13px var(--mono);color:var(--metal);background:transparent;border:1px solid var(--rule);cursor:pointer;transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease),background var(--fast) var(--ease)}
+.steps button:hover{color:var(--ink);border-color:var(--metal)}
+.steps button[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+/* sobre */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+.about-text p{font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);margin-top:28px}
+.facts div{padding:16px 0;border-bottom:1px solid var(--rule)}
+.facts div:nth-child(odd){padding-right:16px;border-right:1px solid var(--rule)}
+.facts div:nth-child(even){padding-left:16px}
+.facts b{display:block;font-size:20px;font-weight:700}
+.tree{font-family:var(--mono);font-size:13px;line-height:1.9;color:var(--metal);margin:0;padding:18px 20px;background:var(--plate);border:1px solid var(--rule);overflow-x:auto;white-space:pre}
+.tree b{color:var(--ink);font-weight:500}
+.tree i{font-style:normal;color:var(--cu)}
+/* projetos */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.head p{margin:0;color:var(--metal);max-width:46ch}
+.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border:1px solid var(--rule);margin-bottom:20px;background:var(--plate);transition:border-color var(--fast) var(--ease)}
+.feat:hover{border-color:var(--metal)}
+.feat .body{padding:clamp(22px,3vw,36px);border-right:1px solid var(--rule)}
+.feat .side{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:18px}
+.meta{display:flex;gap:8px 16px;flex-wrap:wrap;margin-bottom:14px}
+.feat h3{font-size:clamp(28px,3.4vw,44px);margin-bottom:12px}
+.label{font-family:var(--mono);font-size:13px;color:var(--metal);margin:0 0 6px}
+.prob{border-left:2px solid var(--cu);padding-left:14px;margin:18px 0}
+.prob p{margin:0}
+.decs{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.decs li{display:grid;grid-template-columns:22px minmax(0,1fr);font-size:15px;line-height:1.5}
+.decs li::before{content:"→";font-family:var(--mono);color:var(--metal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{font-family:var(--mono);font-size:13px;padding:5px 9px;border:1px solid var(--rule);color:var(--ink);background:var(--bg)}
+.go{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.go a{font-family:var(--mono);font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rule);transition:border-color var(--fast) var(--ease),color var(--fast) var(--ease)}
+.go a:hover{border-color:var(--cu);color:var(--cu)}
+.index{margin-top:44px}
+.index h3{margin-bottom:6px}
+.rows{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}
+.rows li{border-bottom:1px solid var(--rule)}
+.rows a{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,240px) 20px;gap:18px;align-items:baseline;padding:16px 8px;text-decoration:none;transition:background var(--fast) var(--ease),padding var(--fast) var(--ease)}
+.rows a:hover{background:var(--plate);padding-left:14px}
+.rows .grp{font-family:var(--mono);font-size:13px;color:var(--metal)}
+.rows strong{font-size:18px;font-weight:700;margin-right:10px}
+.rows .d{color:var(--metal);font-size:15px}
+.rows .st{font-family:var(--mono);font-size:13px;color:var(--metal);text-align:right}
+.rows .ar{font-family:var(--mono);color:var(--metal);transition:color var(--fast) var(--ease),transform var(--fast) var(--ease)}
+.rows a:hover .ar{color:var(--cu);transform:translateX(3px)}
+/* conhecimentos */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.sk{padding:22px 22px 26px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);transition:background var(--fast) var(--ease)}
+.sk:hover{background:var(--plate)}
+.sk h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
+.sk .path{font-family:var(--mono);font-size:13px;color:var(--metal);margin:0 0 10px}
+.sk .sum{font-size:15px;line-height:1.5;margin:0 0 16px;color:var(--ink)}
+.sk ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.sk li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--rule);padding-bottom:7px;font-size:15px}
+.sk li:last-child{border-bottom:0}
+.sk li{flex-wrap:wrap}
+.sk li span{font-family:var(--mono);font-size:13px;color:var(--metal);text-align:right;margin-left:auto}
+/* trajetória */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:176px;top:6px;bottom:6px;width:1px;background:var(--rule)}
+.tl li{display:grid;grid-template-columns:176px minmax(0,1fr);gap:0 36px;padding:0 0 34px;position:relative}
+.tl li::after{content:"";position:absolute;left:172px;top:7px;width:9px;height:9px;background:var(--bg);border:1px solid var(--metal);transform:rotate(45deg)}
+.tl li.now::after{background:var(--cu);border-color:var(--cu)}
+.tl time{font-family:var(--mono);font-size:13px;color:var(--metal);padding-top:2px}
+.tl h3{font-size:22px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+.tl .org{font-family:var(--mono);font-size:13px;color:var(--metal);margin:0 0 8px}
+.tl p{color:var(--metal);margin:0}
+.tl p b{color:var(--ink);font-weight:500}
+.note{font-family:var(--mono);font-size:13px;color:var(--metal);margin-top:4px}
+/* contato */
+.contact h2{font-size:clamp(40px,7vw,96px);font-weight:900;letter-spacing:-.04em;line-height:.95;margin-bottom:28px}
+.contact h2 span{color:var(--metal)}
+.chans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
+.chans a{display:flex;flex-direction:column;gap:6px;padding:22px 20px 22px 0;text-decoration:none;border-bottom:1px solid var(--rule);transition:color var(--fast) var(--ease)}
+.chans a+a{padding-left:20px;border-left:1px solid var(--rule)}
+.chans a b{font-size:22px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.chans a b i{font-style:normal;font-family:var(--mono);color:var(--metal);transition:transform var(--fast) var(--ease),color var(--fast) var(--ease)}
+.chans a:hover b i{color:var(--cu);transform:translate(3px,-3px)}
+.chans a span{font-family:var(--mono);font-size:13px;color:var(--metal);overflow-wrap:anywhere}
+footer{padding:22px max(5vw,16px) calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--rule)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* entrada suave dos blocos: tudo visível desde o carregamento, só desliza */
+@media (prefers-reduced-motion:no-preference){
+.rise{animation:rise .8s var(--ease) both}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0) * 70ms)}
+.js .rv.in{opacity:1;transform:none}
+.layer.swap>*{animation:swap .42s var(--ease) both}
+.layer.swap>*:nth-child(2){animation-delay:.03s}
+.layer.swap>*:nth-child(3){animation-delay:.06s}
+.layer.swap>*:nth-child(4){animation-delay:.09s}
+.layer.swap>*:nth-child(5){animation-delay:.12s}
+@keyframes swap{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.feat,.sk,.rows a,.chans a,.btn,.go a,.steps button{will-change:auto}
+.rise:nth-child(2){animation-delay:.08s}
+.rise:nth-child(3){animation-delay:.16s}
+.top .rise:nth-child(1){animation-delay:0s}
+.top .rise:nth-child(2){animation-delay:.08s}
+.top .rise:nth-child(3){animation-delay:.16s}
+.rig.rise{animation-delay:.24s}
+@keyframes rise{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:1180px){
+.top{grid-template-columns:auto minmax(0,1fr)}
+.lede{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.rig{grid-template-columns:minmax(0,1fr)}
+.fig{border-right:0;border-bottom:1px solid var(--rule)}
+}
+@media(max-width:980px){
+.chans{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chans a:nth-child(3){padding-left:0;border-left:0}
+.feat{grid-template-columns:minmax(0,1fr)}
+.feat .body{border-right:0;border-bottom:1px solid var(--rule)}
+.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rows a{grid-template-columns:120px minmax(0,1fr) 20px}
+.rows .st{display:none}
+}
+@media(max-width:720px){
+.split{grid-template-columns:minmax(0,1fr)}
+.lede{padding-bottom:0;grid-template-columns:minmax(0,1fr)}
+.top{gap:18px}
+.photo figcaption{display:none}
+.brand .who span{display:none}
+.nav .wrap{min-height:60px;padding-block:8px;position:relative}
+.menu{display:inline-flex}
+.links{position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 20px;background:var(--bg);border-bottom:1px solid var(--rule);box-shadow:0 18px 30px -20px #000;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity var(--fast) var(--ease),transform var(--fast) var(--ease),visibility 0s linear var(--fast)}
+.nav.open .links{opacity:1;visibility:visible;transform:none;transition:opacity var(--fast) var(--ease),transform var(--fast) var(--ease),visibility 0s}
+.nav.open{background:var(--bg);border-bottom-color:var(--rule)}
+.links a{padding:14px 0;font-size:15px;border-bottom:1px solid var(--rule)}
+.links a::after{left:0;right:auto;width:24px;bottom:-1px}
+.links a.cta{margin:16px 0 0;padding:14px 16px;text-align:center;border:1px solid var(--rule)}
+.fig{min-height:360px}
+.chans{grid-template-columns:minmax(0,1fr)}
+.chans a+a{padding-left:0;border-left:0}
+}
+@media(max-width:600px){
+.skills{grid-template-columns:minmax(0,1fr)}
+.rows a{grid-template-columns:minmax(0,1fr) 20px;gap:4px 12px}
+.rows .grp{grid-column:1/-1}
+.tl::before{left:4px}
+.tl li{grid-template-columns:minmax(0,1fr);padding-left:28px}
+.tl li::after{left:0}
+.tl time{margin-bottom:4px}
+.facts{grid-template-columns:minmax(0,1fr)}
+.facts div:nth-child(odd){padding-right:0;border-right:0}
+.facts div:nth-child(even){padding-left:0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Marley Santos, back to top">
+      <img src="assets/profile.jpg" alt="" width="36" height="36">
+      <span class="who"><b>Marley Santos</b><span>~/data · systems</span></span>
+    </a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu"><i aria-hidden="true"></i></button>
+    <nav class="links" id="navlinks" aria-label="Sections">
+      <a href="#about">about</a><a href="#skills">skills</a><a href="#projects">projects</a><a href="#journey">journey</a><a class="cta" href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="top">
+    <figure class="photo rise">
+      <div class="frame"><img src="assets/profile.jpg" alt="Photo of Marley Santos" width="480" height="480"></div>
+      <figcaption class="mono dim"><span>marley.jpg</span><span>são paulo, br</span></figcaption>
+    </figure>
+    <h1 class="name rise">Marley<span>Santos</span></h1>
+    <div class="lede rise">
+      <p class="role">Engineering is the foundation.</p>
+      <div>
+        <p class="stance">Computer Science student and Systems Development technician, interning in data engineering. In my free time I build all kinds of engineering projects: data, back-end, systems and applications.</p>
+        <div class="ctas">
+          <a class="btn" href="#projects">See projects <span class="arrow">→</span></a>
+          <a class="btn ghost" href="#contact">Get in touch <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="rig rise">
+      <div class="fig" id="fig" role="img" aria-label="Stack of system layers, from the bottom up: hardware and network, operating system, infrastructure, data and application. The layer chosen with the buttons beside it rises from the stack.">
+        <svg id="stack3" aria-hidden="true"></svg>
+        <span class="figcap mono dim">fig. 1 · the layers of a system, bottom up</span>
+      </div>
+      <aside class="insp" aria-label="Selected layer">
+        <div class="open"><span class="led" aria-hidden="true"></span>open to opportunities</div>
+        <div class="steps" role="group" aria-label="Choose a layer" id="steps"></div>
+        <div class="layer" id="layer" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap split">
+    <div>
+      <h2>About me</h2>
+      <div class="facts">
+        <div><span class="mono dim">degree</span><b>Computer Science</b></div>
+        <div><span class="mono dim">technician</span><b>Systems Development</b></div>
+        <div><span class="mono dim">now</span><b>Data engineering intern</b></div>
+        <div><span class="mono dim">free time</span><b>Engineering projects</b></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <p>I study Computer Science at SPTECH and I am a Systems Development technician from ETEC de Guaianases. What drives me is understanding the systems we use every day: where information comes from, how it gets processed and what holds it all up underneath.</p>
+      <p>Today I work in Data Engineering at Itaú Unibanco. There I am gaining experience investigating, transforming and processing data with PySpark and SQL, paying attention to granularity, relationships and quality, and learning how data-driven solutions are designed.</p>
+      <p>Outside work, the engineering keeps going: I build all kinds of projects, from Java APIs to Python pipelines and tools for Linux. Linux is my daily driver, and I value open source for the freedom to open up, configure and truly understand technology.</p>
+      <p>I do not see myself as an expert. I am driven by curiosity and by the challenge of turning problems into well-structured solutions, and I want to build a solid path in computing, one project at a time.</p>
+<pre class="tree" aria-label="Areas of interest">~/interests
+├── <b>data/</b>           <i>pipelines</i> · modeling · quality · analysis
+├── <b>systems/</b>        linux · processes · networks · infrastructure
+├── <b>software/</b>       architecture · apis · testing · distribution
+└── <b>fundamentals/</b>   algorithms · data structures · oop</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="head">
+      <h2>Technical skills</h2>
+      <p>The concepts I understand and apply, beyond the tools. No skill bars: each area says what I can actually do with it.</p>
+    </div>
+    <div class="skills" id="skillgrid"></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <h2>Projects</h2>
+      <p>Where the skills above turn into working things.</p>
+    </div>
+    <div id="feats"></div>
+    <div class="index">
+      <h3>Other projects</h3>
+      <ul class="rows" id="rows"></ul>
+      <p class="note" style="margin-top:14px">More projects at <a href="https://github.com/MarleyS439" rel="noopener">github.com/MarleyS439</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="journey">
+  <div class="wrap split">
+    <div>
+      <h2>Education and journey</h2>
+      <p class="note">from technical school to data engineering</p>
+    </div>
+    <ol class="tl">
+      <li class="now"><time>now</time><div><h3>Data Engineering Intern</h3><p class="org">Itaú Unibanco</p><p>Investigating and understanding data, building and transforming datasets with <b>PySpark</b>, querying and analyzing with <b>SQL</b>, with attention to granularity, relationships, quality, completeness and integrity.</p></div></li>
+      <li class="now"><time>2025 · in progress</time><div><h3>Bachelor of Computer Science</h3><p class="org">SPTECH · São Paulo Tech School</p><p>Team capstone projects such as <b>V-OOH</b>, which monitors digital signage displays from the collection agent to the dashboard, through S3 and ETL.</p></div></li>
+      <li><time>ongoing</time><div><h3>Personal engineering projects</h3><p class="org">free time</p><p>All kinds of projects to learn by doing: APIs with <b>Java and Spring Boot</b>, data collection and processing in <b>Python</b>, tools and applications for <b>Linux</b>.</p></div></li>
+      <li><time>ETEC</time><div><h3>Systems Development Technician</h3><p class="org">ETEC de Guaianases</p><p>Final project <b>Litera</b>, a suite of literacy games built by a team of six, plus the website of <b>Illumi</b>, the fictional company behind it.</p></div></li>
+      <li><time>ETEC</time><div><h3>Administrative Assistant</h3><p class="org">ETEC</p><p>Training in administrative routines, organization and documentation.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk<span>.</span></h2>
+    <p class="dim" style="margin-bottom:28px">I am open to opportunities in data engineering and software development. Reach out by e-mail or on LinkedIn.</p>
+    <div class="chans">
+      <a href="mailto:marleysantos439@gmail.com"><b>E-mail <i>↗</i></b><span>marleysantos439@gmail.com</span></a>
+      <a href="https://www.linkedin.com/in/marleysantos/" rel="noopener"><b>LinkedIn <i>↗</i></b><span>linkedin.com/in/marleysantos</span></a>
+      <a href="https://github.com/MarleyS439" rel="noopener"><b>GitHub <i>↗</i></b><span>github.com/MarleyS439</span></a>
+      <a href="https://instagram.com/marleysantos439/" rel="noopener"><b>Instagram <i>↗</i></b><span>instagram.com/marleysantos439</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap mono dim"><span>© 2026 Marley Santos</span><span>São Paulo, BR</span></div>
+</footer>
+
+<script>
+{
+const GH = "https://github.com/";
+const feats = [
+  {name:"V-OOH", kind:"Data · team project · SPTECH",
+   desc:"Platform that collects, processes and displays hardware telemetry from digital out-of-home (DOOH) screens: CPU, memory, disk, network and processes.",
+   prob:"A broken DOOH screen can sit dark on the street without anyone noticing. Operations need to know about the failure before the client does.",
+   decs:["Python agent with psutil that runs on the device itself and ships raw data to an S3 bucket with boto3","Separate ETL script that reads the raw data, cleans and transforms it before loading it into the database","Node.js and Express dashboard with time series and alerts based on hardware state"],
+   stack:["Python","psutil","boto3","AWS S3","ETL","SQL","Node.js","Express","ApexCharts"],
+   links:[["platform",GH+"V-OOH/vooh"],["agent",GH+"V-OOH/agent-vooh"],["etl",GH+"V-OOH/ETL-vooh"]]},
+  {name:"Taskys", kind:"Back-end · Java · personal project",
+   desc:"Task organizer with a plain JavaScript front end consuming a Spring Boot REST API.",
+   prob:"I wanted to understand a Java back end end to end, from the database schema to the HTTP response, without hiding the SQL behind an ORM.",
+   decs:["Separate controller and model layers for users, lists and tasks","Data access with Spring JDBC and a versioned schema.sql, with H2 in development","Front end and API in separate repositories, talking only over HTTP"],
+   stack:["Java","Spring Boot","Spring JDBC","SQL","H2","REST","JavaScript"],
+   links:[["api",GH+"MarleyS439/taskys-api"],["front-end",GH+"MarleyS439/taskys"]]},
+  {name:"Kepler", kind:"Local AI · Python · personal project",
+   desc:"Voice and text assistant for Linux that runs AI models on your own computer.",
+   prob:"Voice assistants send your audio to third-party servers. Kepler listens, understands and answers without your voice ever leaving the machine.",
+   decs:["Transcription with faster-whisper and a local language model through Ollama","Wake word I trained myself with openWakeWord, from synthetic voices","Speech synthesis with Piper in a separate process, isolating the GPL component from the rest of the code"],
+   stack:["Python","Ollama","faster-whisper","Piper","openWakeWord","PySide6","KWallet"],
+   links:[["github",GH+"MarleyS439/kepler"]]}
+];
+const rows = [
+  {grp:"data",n:"Atmos Watch",d:"Captures machine metrics for monitoring",s:"Python · psutil",u:"MarleyS439/atmos-watch"},
+  {grp:"sptech",n:"Aerasense",d:"Gas leak detection with Arduino sensors and a web dashboard",s:"Arduino · Node.js",u:"MarleyS439/aerasense"},
+  {grp:"backend",n:"Jogos JDBC",d:"Game catalog with database access through JDBC",s:"Java · MariaDB",u:"MarleyS439/jogos-jdbc"},
+  {grp:"linux",n:"KTasks",d:"Offline-first tasks with SQLite and Nextcloud sync",s:"C++ · Qt 6",u:"MarleyS439/ktasks"},
+  {grp:"linux",n:"KDock",d:"Docker container manager for the Linux desktop",s:"C++ · Qt 6",u:"MarleyS439/kdock"},
+  {grp:"etec",n:"Litera",d:"Final project: educational games for early literacy",s:"PHP · JavaScript",u:"Illumi-Etec/litera"}
+];
+const skills = [
+  {t:"Data engineering",p:"/var/lib/data",sum:"Getting data from its source to the people who decide, reliable and in the right shape.",
+   i:[["ETL pipelines","extract, transform, load"],["Data layers","raw → refined → consumption"],["Data quality","cleaning, validation, duplicates"],["Object storage","AWS S3, boto3"],["Formats","CSV, JSON, XLSX"]]},
+  {t:"Databases and SQL",p:"/var/db",sum:"Model well before you query: most problems are born in the schema.",
+   i:[["Relational modeling","entities, keys, normalization"],["SQL","DDL, DML, joins, aggregations"],["MySQL and MariaDB","server"],["SQLite","embedded in apps"],["Access from code","JDBC, Python drivers"]]},
+  {t:"Languages",p:"/usr/bin",sum:"Python and SQL every day, Java for back end, the others when the problem calls for them.",
+   i:[["Python","data, automation, apps"],["SQL","querying and modeling"],["Java","OOP, APIs, JDBC"],["R","statistical analysis"],["C++","desktop with Qt"],["JavaScript and Bash","web and scripts"]]},
+  {t:"Computing fundamentals",p:"/usr/src",sum:"The foundation my Computer Science degree is building.",
+   i:[["Algorithms and data structures","complexity, lists, trees"],["Object-oriented programming","classes, inheritance, interfaces"],["Client-server architecture","request and response"],["Networks and protocols","TCP/IP, HTTP"],["Processes and concurrency","threads, queues"]]},
+  {t:"Software engineering",p:"/src",sum:"Code someone else can install, understand and maintain.",
+   i:[["REST APIs","Spring Boot, Express"],["Native interfaces","Qt 6, QML, PySide6"],["Automated testing","unit, integration"],["Version control and CI","Git, GitHub Actions"],["Software licensing","GPL, LGPL, proprietary"]]},
+  {t:"Systems and infrastructure",p:"/etc",sum:"Linux as a place to work and as something to study.",
+   i:[["Linux","shell, permissions, packages"],["Services and processes","systemd, D-Bus"],["Containers","Docker"],["Cloud","AWS S3"],["Software distribution","PKGBUILD, Flatpak"]]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("feats").innerHTML = feats.map(f => `
+  <article class="feat">
+    <div class="body">
+      <div class="meta mono dim"><span>${esc(f.kind)}</span></div>
+      <h3>${esc(f.name)}</h3>
+      <p>${esc(f.desc)}</p>
+      <div class="prob"><p class="label">problem</p><p>${esc(f.prob)}</p></div>
+      <p class="label">technical decisions</p>
+      <ul class="decs">${f.decs.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
+    </div>
+    <div class="side">
+      <div><p class="label">technologies</p><ul class="chips">${f.stack.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
+      <div class="go">${f.links.map(([l,u]) => `<a href="${esc(u)}" rel="noopener">${esc(l)} <span aria-hidden="true">↗</span></a>`).join("")}</div>
+    </div>
+  </article>`).join("");
+
+const rbox = document.getElementById("rows");
+{
+  rbox.innerHTML = rows.map(r => `
+    <li><a href="${GH + esc(r.u)}" rel="noopener">
+      <span class="grp">${esc(r.grp)}/</span>
+      <span><strong>${esc(r.n)}</strong><span class="d">${esc(r.d)}</span></span>
+      <span class="st">${esc(r.s)}</span>
+      <span class="ar" aria-hidden="true">↗</span>
+    </a></li>`).join("");
+}
+
+document.getElementById("skillgrid").innerHTML = skills.map(s => `
+  <div class="sk"><h3>${esc(s.t)}</h3><p class="path">${esc(s.p)}</p><p class="sum">${esc(s.sum)}</p>
+  <ul>${s.i.map(([n,w]) => `<li>${esc(n)}<span>${esc(w)}</span></li>`).join("")}</ul></div>`).join("");
+
+/* fig. 1: pilha explodida de camadas, desenhada no tamanho real da caixa */
+const layers = [
+  {n:"Hardware and network", d:"Where everything runs: CPU, memory, disk and network, measured up close and understood from below.", c:["psutil","TCP/IP","HTTP","Arduino"], w:"V-OOH (agent) · Atmos Watch · Aerasense"},
+  {n:"Operating system", d:"Linux as a place to work and something to study: processes, services, permissions and the shell.", c:["Linux","CachyOS","Zorin OS","Bash","systemd","D-Bus"], w:"daily driver · Linux tools"},
+  {n:"Infrastructure", d:"Where services live and talk to each other: containers, cloud and infrastructure as code.", c:["AWS","Amazon ECS","AWS Fargate","Application Load Balancer","Terraform","Docker"], w:"AWS · KDock"},
+  {n:"Data", d:"The layer of my job: investigating, transforming and processing data until it becomes reliable datasets.", c:["Python","SQL","PySpark","Apache Spark","Amazon Athena","AWS S3"], w:"internship at Itaú Unibanco · V-OOH (ETL)"},
+  {n:"Application", d:"What people use in the end: APIs, interfaces and tools, with organized and tested code.", c:["Java","Spring Boot","JUnit","REST APIs","Qt","Git"], w:"Taskys · Kepler · KTasks"}
+];
+let cur = 3;
+const svg = document.getElementById("stack3");
+const stepsBox = document.getElementById("steps"), layerBox = document.getElementById("layer");
+stepsBox.innerHTML = layers.map((l, i) => `<button type="button" data-i="${i}" aria-label="${esc(l.n)}">0${i + 1}</button>`).join("");
+const select = i => {
+  cur = (i + layers.length) % layers.length;
+  layerBox.classList.remove("swap"); void layerBox.offsetWidth; layerBox.classList.add("swap");
+  const l = layers[cur];
+  layerBox.innerHTML = `<span class="lnum">layer 0${cur + 1} of 05</span><h2>${esc(l.n)}</h2><p class="ldesc">${esc(l.d)}</p>
+    <ul class="chips">${l.c.map(c => `<li>${esc(c)}</li>`).join("")}</ul><p class="where">where I work with it: ${esc(l.w)}</p>`;
+  for (const b of stepsBox.children) b.setAttribute("aria-pressed", +b.dataset.i === cur);
+  for (const g of svg.querySelectorAll(".pl")) g.classList.toggle("on", +g.dataset.i === cur);
+};
+stepsBox.addEventListener("click", e => { const b = e.target.closest("button"); if (b) select(+b.dataset.i); });
+stepsBox.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); select(cur + (e.key === "ArrowRight" ? 1 : -1)); stepsBox.children[cur].focus(); }
+});
+const draw = () => {
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+  const narrow = W < 520, n = layers.length;
+  const labelW = narrow ? 0 : 230;
+  const pw = Math.min(narrow ? W - 48 : 380, (W - labelW - 56)), ph = pw * 0.36, th = 16;
+  const cx = narrow ? W / 2 : 28 + pw / 2 + Math.max(0, (W - labelW - 56 - pw) / 2);
+  const top = 34 + ph / 2, bottom = H - 48 - ph / 2 - th;
+  const step = (bottom - top) / (n - 1);
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    const cy = bottom - i * step, L = cx - pw / 2, R = cx + pw / 2;
+    const T = `${cx},${cy - ph / 2}`, Rp = `${R},${cy}`, B = `${cx},${cy + ph / 2}`, Lp = `${L},${cy}`;
+    s += `<g class="pl${i === cur ? " on" : ""}" data-i="${i}"><g class="slab">`;
+    s += `<polygon class="lf" points="${Lp} ${B} ${cx},${cy + ph / 2 + th} ${L},${cy + th}"/>`;
+    s += `<polygon class="rt" points="${B} ${Rp} ${R},${cy + th} ${cx},${cy + ph / 2 + th}"/>`;
+    s += `<polygon class="top" points="${T} ${Rp} ${B} ${Lp}"/>`;
+    s += `<polygon class="edge" points="${T} ${Rp} ${B} ${Lp}"/>`;
+    s += `<line class="glint" x1="${L + 2}" y1="${cy}" x2="${cx}" y2="${cy - ph / 2 + 1}"/></g>`;
+    if (!narrow) {
+      const lx = R + 26;
+      s += `<line class="lead" x1="${R + 4}" y1="${cy}" x2="${lx - 6}" y2="${cy}"/>`;
+      s += `<text class="num" x="${lx}" y="${cy - 9}">0${i + 1}</text><text class="lbl" x="${lx}" y="${cy + 10}">${esc(layers[i].n.toLowerCase())}</text>`;
+    }
+    s += `</g>`;
+  }
+  svg.innerHTML = s;
+};
+const ro = new ResizeObserver(draw); ro.observe(svg); draw(); select(cur);
+
+const navLinks = [...document.querySelectorAll(".links a")];
+const spy = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting)
+    navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+}, {rootMargin: "-45% 0px -50% 0px"});
+for (const a of navLinks) { const s = document.querySelector(a.getAttribute("href")); if (s) spy.observe(s); }
+
+const nav = document.querySelector(".nav"), menu = nav.querySelector(".menu");
+const setMenu = open => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); menu.setAttribute("aria-label", open ? "Close menu" : "Open menu"); };
+menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+navLinks.forEach(a => a.addEventListener("click", () => setMenu(false)));
+addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); } });
+document.addEventListener("click", e => { if (!nav.contains(e.target)) setMenu(false); });
+matchMedia("(min-width: 721px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
+const onScroll = () => nav.classList.toggle("scrolled", scrollY > 8);
+addEventListener("scroll", onScroll, {passive: true}); onScroll();
+
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const groups = [".band:not(.hero) .head", ".band:not(.hero) h2", ".about-text p", ".tree", ".facts div", ".sk", ".feat", ".rows li", ".index h3", ".note", ".tl li", ".chans a", ".contact p"];
+  const items = [];
+  for (const sel of groups) document.querySelectorAll(sel).forEach((el, i) => { if (!el.classList.contains("rv")) { el.classList.add("rv"); el.style.setProperty("--d", i % 6); items.push(el); } });
+  /* depois de aparecer, devolve ao elemento as próprias transições de hover */
+  const show = el => { el.classList.add("in"); setTimeout(() => { el.classList.remove("rv", "in"); el.style.removeProperty("--d"); }, 1200); };
+  document.documentElement.classList.add("js");
+  const rv = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { show(e.target); rv.unobserve(e.target); }
+  }, {rootMargin: "0px 0px -8% 0px", threshold: 0.01});
+  items.forEach(el => rv.observe(el));
+  setTimeout(() => items.forEach(el => { if (el.classList.contains("rv")) show(el); }), 4000);
+}
+}
+</script>
+</body>
+</html>
